@@ -27,7 +27,7 @@ export async function runSingle(args, { skipConfirmation = false, force = false 
                 const info = await getProcessInfo(pid);
                 const executable = await getExecutable(pid);
 
-                let confirmed = skipConfirmation && !force;
+                let confirmed = skipConfirmation || force;
 
                 info.process = executable || info.process;
 

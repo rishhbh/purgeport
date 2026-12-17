@@ -28,3 +28,5 @@ export function findAllProcesses() {
 export function isValidPort(port) {
     return /^\d+$/.test(port) && Number(port) >= 1 && Number(port) <= 65535;
 }
+
+export const isValidPid = (pid) => /^[1-9]\d*$/.test(String(pid)) && Number.isSafeInteger(Number(pid));

@@ -10,3 +10,15 @@ export const ansi = {
     yellow: format("\x1b[33m", "\x1b[39m"),
     cyan: format("\x1b[36m", "\x1b[39m")
 };
+
+export const helpText = `${ansi.bold("purgeport")} - Kill processes using network ports
+
+${ansi.dim("Usage")}
+  purgeport <port>...
+  purgeport all
+
+${ansi.dim("Options")}
+  -f, --force      Forcefully terminate processes (SIGKILL)
+  -h, --help       Show help
+  -v, --version    Show version
+  -y, --yes        Skip confirmation prompts`;

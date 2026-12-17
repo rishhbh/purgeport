@@ -5,6 +5,20 @@ All notable changes to this project will be documented in this file.
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [1.5.0] - 2026-12-17
+
+### Added
+- **JSON Output Flag (`-j`, `--json`):** Added `-j` and `--json` CLI options to inspect all active listening TCP processes without prompting or terminating and write the resulting JSON array directly to `stdout` for external integrations such as GNOME extensions.
+- **Direct PID Termination (`-p`, `--pid`):** Added `-p` and `--pid` CLI options to validate and terminate a target PID directly (`SIGTERM` by default, or `SIGKILL` with `-f` / `--force`) and exit with `0` on success or `1` on invalid PID or termination failure.
+- **Combined Short-Flag Expansion:** Added support for grouping single-character flags (e.g., `-pf`, `-fp`, `-yf`, `-vh`) across `f`, `y`, `h`, `v`, `j`, and `p`.
+- **PID Validation Utility (`isValidPid`):** Added `isValidPid` in `src/port.js` to validate positive safe-integer PIDs, including Linux PIDs above `65535`.
+
+### Changed
+- **Unified Platform Dispatch in `runAll`:** Replaced inline OS checks in `src/run/all.js` with `getProcessInfo` and `getExecutable` from `src/process.js`, matching `src/run/single.js`.
+- **Resilient Executable Resolution:** Updated `getExecutable` in `src/process.js` so Linux and macOS executable path lookup failures resolve to `null` instead of aborting process inspection.
+- **Clearer `killProcess` Error Reporting:** Updated `killProcess` in `src/process.js` to write concise `stderr` messages for `ESRCH` (`Process does not exist.`), `EPERM` (`Permission denied.`), and fallback errors.
+- **CLI & Runner Updates:** Extracted `helpText` into `src/formatting.js`, combined `--version` and `--help` handling, styled unknown-option errors in `src/cli.js`, and updated `runAll` and `runSingle` so `-f` / `--force` skips confirmation prompts (`skipConfirmation || force`).
+
 ## [1.3.0] - 2026-11-20
 
 ### Added

@@ -1,6 +1,7 @@
 import { getExecutableDarwin, getProcessInfoUnix } from "./platform/unix.js";
 import { getProcessInfoWin32 } from "./platform/windows.js";
 import { getExecutableLinux } from "./platform/unix.js";
+import { ansi } from "./formatting.js";
 
 export function killProcess(pid, force = false) {
     try {
@@ -11,7 +12,16 @@ export function killProcess(pid, force = false) {
 
         return true;
     } catch (err) {
-        console.error(err)
+        switch (err.code) {
+            case "ESRCH":
+                console.error(ansi.red("Process does not exist."));
+                break;
+            case "EPERM":
+                console.error(ansi.red("Permission denied."));
+                break;
+            default:
+                console.error(err.message);
+        }
         return false;
     }
 }
@@ -34,11 +44,11 @@ export function getExecutable(pid) {
     }
 
     if (process.platform === 'linux') {
-        return getExecutableLinux(pid);
+        return getExecutableLinux(pid).catch(() => null);
     }
 
     if (process.platform === 'darwin') {
-        return getExecutableDarwin(pid);
+        return getExecutableDarwin(pid).catch(() => null);
     }
 
     throw new Error(`Unsupported operating system: ${process.platform}`);
